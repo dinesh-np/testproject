@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup>
 import { useLayout } from '@/layout/composables/layout';
 import { onBeforeMount, ref, watch } from 'vue';
 import { Link } from '@inertiajs/vue3';
@@ -62,7 +62,6 @@ function itemClick(event, item) {
 }
 
 function checkActiveRoute(item) {
-    // return route.path === item.to;
     return false;
 }
 </script>

@@ -1,11 +1,9 @@
 /* Tailwind v4 core */
 @import 'tailwindcss';
-/* PrimeVue icons */
-@import 'primeicons/primeicons.css';
-
 /* Optional animations */
 @import 'tw-animate-css';
-
+/* PrimeVue icons */
+@import 'primeicons/primeicons.css';
 /* PrimeUI plugin for Tailwind utilities */
 @plugin "tailwindcss-primeui";
 

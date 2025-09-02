@@ -4,7 +4,7 @@ import { $t, updatePreset, updateSurfacePalette } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 import Lara from '@primeuix/themes/lara';
 import Nora from '@primeuix/themes/nora';
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 
 const { layoutConfig, isDarkTheme } = useLayout();
 
@@ -79,6 +79,7 @@ const surfaces = ref([
 
 function getPresetExt() {
     const color = primaryColors.value.find((c) => c.name === layoutConfig.primary);
+    if (!color) return; // Add a guard clause for safety
 
     if (color.name === 'noir') {
         return {
@@ -170,17 +171,9 @@ function getPresetExt() {
 function updateColors(type, color) {
     if (type === 'primary') {
         layoutConfig.primary = color.name;
-    } else if (type === 'surface') {
-        layoutConfig.surface = color.name;
-    }
-
-    applyTheme(type, color);
-}
-
-function applyTheme(type, color) {
-    if (type === 'primary') {
         updatePreset(getPresetExt());
     } else if (type === 'surface') {
+        layoutConfig.surface = color.name;
         updateSurfacePalette(color.palette);
     }
 }
@@ -196,6 +189,23 @@ function onPresetChange() {
 function onMenuModeChange() {
     layoutConfig.menuMode = menuMode.value;
 }
+
+// Ensure the correct theme is applied on component mount
+onMounted(() => {
+    const presetValue = presets[layoutConfig.preset];
+    const surfacePalette = surfaces.value.find((s) => s.name === layoutConfig.surface)?.palette;
+    const primaryExt = getPresetExt();
+
+    if (presetValue) {
+        $t().preset(presetValue).preset(primaryExt).surfacePalette(surfacePalette).use({ useDefaultOptions: true });
+    }
+
+    if (layoutConfig.darkTheme) {
+        document.documentElement.classList.add('app-dark');
+    } else {
+        document.documentElement.classList.remove('app-dark');
+    }
+});
 </script>
 
 <template>
