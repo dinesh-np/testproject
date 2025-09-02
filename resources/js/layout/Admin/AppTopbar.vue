@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useLayout } from '@/composables/layout';
-import AppConfigurator from './AppConfigurator.vue';
+import AppConfigurator from '../../components/AppConfigurator.vue';
 import { Link } from '@inertiajs/vue3';
 
 const { toggleMenu, toggleDarkMode, isDarkTheme } = useLayout();
