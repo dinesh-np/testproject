@@ -1,4 +1,4 @@
-import '../css/app.css'
+import '../css/app.scss';
 
 import { createInertiaApp } from '@inertiajs/vue3'
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers'
@@ -16,6 +16,7 @@ import Tooltip from 'primevue/tooltip'
 
 // PrimeVue styles
 import Aura from '@primeuix/themes/aura';
+import { StyleClass } from 'primevue';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel'
 
@@ -34,13 +35,18 @@ createInertiaApp({
                     preset: Aura,
                     options: {
                         darkModeSelector: '.app-dark'
-                    }
+                    },
+                cssLayer: {
+                    name: 'primevue',
+                    order: 'theme, base, primevue'
+                }
                 },
                 ripple: true,
             })
             .use(ToastService)
             .use(ConfirmationService)
             .directive('tooltip', Tooltip)
+            .directive('styleclass',StyleClass)
             .mount(el)
     },
     progress: {
