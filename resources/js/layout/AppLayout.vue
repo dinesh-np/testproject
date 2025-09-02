@@ -1,9 +1,9 @@
-<script setup>
-import { useLayout } from '@/layout/composables/layout';
+<script setup lang="ts">
+import { useLayout } from '@/composables/layout.js';
 import { computed, ref, watch } from 'vue';
-import AppFooter from './AppFooter.vue';
-import AppSidebar from './AppSidebar.vue';
-import AppTopbar from './AppTopbar.vue';
+import AppFooter from './Admin/AppFooter.vue';
+import AppSidebar from './Admin/AppSidebar.vue';
+import AppTopbar from './Admin/AppTopbar.vue';
 
 const { layoutConfig, layoutState, isSidebarActive } = useLayout();
 

@@ -5,7 +5,6 @@ import { wayfinder } from '@laravel/vite-plugin-wayfinder'
 import Components from 'unplugin-vue-components/vite'
 import { PrimeVueResolver } from '@primevue/auto-import-resolver'
 import tailwindcss from '@tailwindcss/vite';
-import PrimeUI from 'tailwindcss-primeui';
 export default defineConfig({
     optimizeDeps: {
         include:[

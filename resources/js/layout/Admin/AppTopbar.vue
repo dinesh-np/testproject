@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useLayout } from '@/layout/composables/layout';
+import { useLayout } from '@/composables/layout';
 import AppConfigurator from './AppConfigurator.vue';
 import { Link } from '@inertiajs/vue3';
 
@@ -12,7 +12,7 @@ const { toggleMenu, toggleDarkMode, isDarkTheme } = useLayout();
             <button class="layout-menu-button layout-topbar-action" @click="toggleMenu">
                 <i class="pi pi-bars"></i>
             </button>
-            <Link href="/" class="layout-topbar-logo">
+            <Link href="/public" class="layout-topbar-logo">
                 <svg viewBox="0 0 54 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                         fill-rule="evenodd"

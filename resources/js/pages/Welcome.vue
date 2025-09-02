@@ -1,9 +1,10 @@
 <script setup lang="ts">
 
+import GuestLayout from '@/layout/GuestLayout.vue';
 </script>
 
 <template>
-    <div>
-        <h1>hello</h1>
-    </div>
+    <GuestLayout>
+        test
+    </GuestLayout>
 </template>
